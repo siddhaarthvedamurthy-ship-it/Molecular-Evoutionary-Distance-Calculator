@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molecular Evolutionary Distance Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="lab-header">
+        <div class="logo-area">
+            <span class="helix-icon">🧬</span>
+            <h1>BioAlign<span>Matrix</span></h1>
+        </div>
+        <p class="subtitle">Genomic Distance Engine: Cytochrome c (CYCS) Alignments</p>
+    </header>
+
+    <main class="dashboard-layout">
+        <!-- Control Panel Card -->
+        <section class="control-panel">
+            <h3>Sequence Selection</h3>
+            <div class="input-group">
+                <label for="speciesA">Target Organism A</label>
+                <select id="speciesA">
+                    <!-- Loaded dynamically via app.js -->
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="speciesB">Target Organism B</label>
+                <select id="speciesB">
+                    <!-- Loaded dynamically via app.js -->
+                </select>
+            </div>
+            <button id="analyzeBtn" class="primary-btn">Run Alignment Analysis</button>
+        </section>
+
+        <!-- Metrics Display Metrics -->
+        <section class="results-panel">
+            <div class="metric-card" id="percentageCard">
+                <h4>Sequence Identity</h4>
+                <div class="metric-value"><span id="matchPercentage">--</span>%</div>
+                <p>Amino Acid Match Score</p>
+            </div>
+            <div class="metric-card" id="divergenceCard">
+                <h4>Evolutionary Divergence</h4>
+                <div class="metric-value"><span id="divergenceTime">--</span> Mya</div>
+                <p>Estimated Time to Common Ancestor</p>
+            </div>
+        </section>
+
+        <!-- Phylogenetic Visualizer Tree Box -->
+        <section class="visualization-panel">
+            <h3>Dynamic Cladogram Lineage Path</h3>
+            <div class="tree-container" id="treeContainer">
+                <svg id="treeSvg" viewBox="0 0 600 250">
+                    <!-- SVG Tree rendering generated inside app.js -->
+                </svg>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
